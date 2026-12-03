@@ -26,6 +26,8 @@ If a phone still shows an older saved copy, open https://play.medsky.aero/update
 
 ## Medy Sky Pilot
 
-A second game lives in `sky-pilot/` and is served at https://play.medsky.aero/sky-pilot/. It is one self-contained page (`index.html` plus `three.min.js`, three.js r128) that plays in the browser on phones and computers. It is not part of the Medy Skyhop app shell, so `sw.js` and its `REVISION` do not change when it is updated: replace `sky-pilot/index.html` with the new build.
+The site home page (`index.html`, https://play.medsky.aero/) is the Medy Sky Pilot scan-to-play screen. A phone that opens the home page is sent straight to the game; computers, tablets and display screens see the QR code. The Medy Skyhop QR and leaderboard screen is unchanged at `leaderboard.html`, its phone join page at `play.html` and the game at `game.html`.
 
-`sky-pilot/qr.html` is a scan-to-play screen for displays and print (https://play.medsky.aero/sky-pilot/qr.html). `qr.svg` and `qr.png` hold the QR code for the game address, `hero.jpg` is the background of that screen and `share.jpg` is the link preview image.
+The game lives in `sky-pilot/` and is served at https://play.medsky.aero/sky-pilot/. It is one self-contained page (`index.html` plus `three.min.js`, three.js r128) that plays in the browser on phones and computers. It is not part of the Medy Skyhop app shell, so `sw.js` and its `REVISION` do not change when it is updated: replace `sky-pilot/index.html` with the new build.
+
+`sky-pilot/qr.html` is the same scan-to-play screen without the phone forwarding, for print and for phones (https://play.medsky.aero/sky-pilot/qr.html). Keep it and `index.html` in step when the screen changes. `qr.svg` and `qr.png` hold the QR code for the game address, `hero.jpg` is the background of that screen and `share.jpg` is the link preview image.
