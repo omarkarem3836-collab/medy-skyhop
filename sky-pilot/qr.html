@@ -84,5 +84,22 @@ h1 em{font-style:normal;color:var(--gold)}
     </div>
   </main>
 </div>
+<script>
+// A display screen left on this page follows new versions by itself: every 5 minutes it asks whether the page has changed
+// and, if so, opens it again under a fresh address so that no saved copy is shown.
+(function () {
+  var seen = null;
+  function check() {
+    if (document.hidden || !window.fetch) return;
+    fetch(location.pathname, { method: "HEAD", cache: "no-store" }).then(function (r) {
+      var now = r.ok && (r.headers.get("etag") || r.headers.get("last-modified"));
+      if (!now) return;
+      if (seen && now !== seen) location.replace(location.pathname + "?r=" + Date.now());
+      else seen = now;
+    }).catch(function () {});
+  }
+  check(); setInterval(check, 300000);
+})();
+</script>
 </body>
 </html>
