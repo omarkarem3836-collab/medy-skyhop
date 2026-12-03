@@ -23,3 +23,9 @@ Replace the static files together and bump `REVISION` in `sw.js` whenever the ca
 The ordinary game at https://play.medsky.aero/ asks for a name before playing and automatically saves each player's best completed-flight gate score. Enter the same name to continue an existing ranking. **Fly again** keeps that player; **Home** allows another player to enter their name. Open **Leaderboard** on the home or results screen. Equal scores share a rank. Rankings are saved in this browser on this device, with no separate mode or special URL.
 
 If a phone still shows an older saved copy, open https://play.medsky.aero/update.html and tap **Update game** after finishing the current flight. Keep it open until the normal game returns. The updater preserves saved names and scores.
+
+## Medy Sky Pilot
+
+A second game lives in `sky-pilot/` and is served at https://play.medsky.aero/sky-pilot/. It is one self-contained page (`index.html` plus `three.min.js`, three.js r128) that plays in the browser on phones and computers. It is not part of the Medy Skyhop app shell, so `sw.js` and its `REVISION` do not change when it is updated: replace `sky-pilot/index.html` with the new build.
+
+`sky-pilot/qr.html` is a scan-to-play screen for displays and print (https://play.medsky.aero/sky-pilot/qr.html). `qr.svg` and `qr.png` hold the QR code for the game address, `hero.jpg` is the background of that screen and `share.jpg` is the link preview image.
